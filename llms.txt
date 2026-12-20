@@ -1,0 +1,27 @@
+# Muhammad Shees Ali
+
+> Muhammad Shees Ali (shees-swe) is a full-stack developer in Karachi, Pakistan. React, Node.js, TypeScript, Python automation, web scraping, QA automation with Playwright.
+
+## Services
+
+- Full-stack web apps and admin dashboards (React, Node.js, TypeScript, Express, MongoDB, MySQL)
+- Python automation: PDF, Excel and invoice automation
+- Web scraping and price tracking with change alerts
+- QA automation testing with Playwright and TypeScript
+- Answer Engine Optimization (AEO) audits for AI-answer visibility
+
+## Projects
+
+- [EduPredict](https://edupredict-blue.vercel.app): Student Dropout Risk & Academic Analytics Platform. React, Flask, MongoDB, PySpark. [GitHub](https://github.com/shees-swe/edupredict)
+- [EventSphere](https://eventsphere-frontend-eight.vercel.app): Expo and trade-show management platform. [GitHub](https://github.com/shees-swe/eventsphere)
+- [EduPredict QA Suite](https://github.com/shees-swe/edupredict-qa-suite): Public Playwright and TypeScript test suite.
+
+## Links
+
+- [Portfolio](https://shees-swe.github.io)
+- [GitHub](https://github.com/shees-swe)
+- [LinkedIn](https://www.linkedin.com/in/muhammad-shees-dev)
+- [Fiverr](https://www.fiverr.com/sheesdev)
+- [Contra](https://contra.com/muhammad_shees_u20pt06j)
+- [Freelancer](https://www.freelancer.com/u/sheesdev)
+- Contact: shees.swe@gmail.com
