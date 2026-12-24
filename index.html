@@ -2645,16 +2645,8 @@
         var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
         function mount() {
-          if (document.body.classList.contains("is-loading")) {
-            var mo = new MutationObserver(function () {
-              if (!document.body.classList.contains("is-loading")) {
-                mo.disconnect();
-                mount();
-              }
-            });
-            mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
-            return;
-          }
+          // CSS keeps the mascot invisible while body.is-loading (preloader),
+          // so mounting on idle is safe even before the preloader leaves.
           btn.hidden = false;
           requestAnimationFrame(function () { btn.classList.add("is-ready"); });
           if (fine && !reduced) {
