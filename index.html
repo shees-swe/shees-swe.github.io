@@ -1802,46 +1802,6 @@
         contain-intrinsic-size: auto 1000px;
       }
     </style>
-      <style>
-      /* Jarvis mascot: fixed bottom-right, no glow. Hidden until idle-mounted
-         and while the preloader is up (body.is-loading). */
-      .jarvis-mascot {
-        position: fixed;
-        right: 44px;
-        bottom: 18px;
-        width: 132px;
-        height: 132px;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        cursor: pointer;
-        z-index: 70;
-        perspective: 600px;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.5s ease;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .jarvis-mascot.is-ready { opacity: 1; pointer-events: auto; }
-      body.is-loading .jarvis-mascot { opacity: 0; pointer-events: none; }
-      .jarvis-mascot img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        pointer-events: none;
-        user-select: none;
-        will-change: transform;
-      }
-      .jarvis-mascot.is-boop img { transform: scale(1.06, 0.9) !important; }
-      .jarvis-mascot:focus-visible { outline: 2px solid #ff3b1d; outline-offset: 4px; border-radius: 16px; }
-      @media (max-width: 640px) {
-        .jarvis-mascot { width: 84px; height: 84px; right: 10px; bottom: 10px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .jarvis-mascot { transition: none; }
-        .jarvis-mascot.is-boop img { transform: none !important; }
-      }
-    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -2631,59 +2591,6 @@
         document.addEventListener("click", function (e) {
           if (!e.target.closest(".pill-nav-wrap")) close();
         });
-      })();
-    </script>
-      <button class="jarvis-mascot" id="jarvis-mascot" type="button" aria-label="Boop the Jarvis mascot" hidden>
-      <img src="/mascots/jarvis-mascot.svg" alt="" width="440" height="440" loading="lazy" decoding="async" draggable="false" />
-    </button>
-    <script>
-      (function () {
-        var btn = document.getElementById("jarvis-mascot");
-        if (!btn) return;
-        var img = btn.querySelector("img");
-        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-        function mount() {
-          // CSS keeps the mascot invisible while body.is-loading (preloader),
-          // so mounting on idle is safe even before the preloader leaves.
-          btn.hidden = false;
-          requestAnimationFrame(function () { btn.classList.add("is-ready"); });
-          if (fine && !reduced) {
-            var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-            function loop() {
-              cx += (tx - cx) * 0.08;
-              cy += (ty - cy) * 0.08;
-              img.style.transform =
-                "translate(" + (cx * 7).toFixed(2) + "px," + (cy * 5).toFixed(2) + "px)" +
-                " rotateY(" + (cx * 16).toFixed(2) + "deg)" +
-                " rotateX(" + (-cy * 10).toFixed(2) + "deg)" +
-                " rotate(" + (cx * 3).toFixed(2) + "deg)";
-              if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) {
-                raf = requestAnimationFrame(loop);
-              } else {
-                raf = null;
-              }
-            }
-            window.addEventListener("pointermove", function (e) {
-              var r = btn.getBoundingClientRect();
-              tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 420));
-              ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 420));
-              if (!raf) raf = requestAnimationFrame(loop);
-            }, { passive: true });
-          }
-        }
-
-        btn.addEventListener("click", function () {
-          btn.classList.add("is-boop");
-          setTimeout(function () { btn.classList.remove("is-boop"); }, 260);
-        });
-
-        if ("requestIdleCallback" in window) {
-          requestIdleCallback(mount, { timeout: 4000 });
-        } else {
-          setTimeout(mount, 1500);
-        }
       })();
     </script>
   </body>
